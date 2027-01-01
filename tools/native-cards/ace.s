@@ -96,7 +96,7 @@ IsWaiting:                            @to understand code properly, it might be 
     push {r0-r7}                      @preserve gp registers
 	mov r2, #255                    @If my vblankintr is running during a save, game will crash. 
 	add r2, #10                       @IsWaiting is checking if a value in r_unused is 0.
-	ldr r1, r_unused                 @if it's not, it increments it by 1 until we reach 265. This is about how long the game takes to save.
+	ldr r1, r_unused                  @if it's not, it increments it by 1 until we reach 265. This is about how long the game takes to save.
 	ldr r0, [r1]                      
 	cmp r0, #0                        @if the value here is 0, we go to the code that checks if we're currently saving. 
 	beq CheckSave
@@ -168,9 +168,9 @@ ModifyObjEvent:
     add r0, r0, r3                      @ r0 = gObjectEvents[i]
     add r0, r0, #0x10                   @ r0 = gObjectEvents[i].currentCoords.x
 
-    strh r1, [r0]                       @ gObjectEvents[i].currentCoords.x = gSaveBlock1Ptr->pos.x
+    @strh r1, [r0]                       @ gObjectEvents[i].currentCoords.x = gSaveBlock1Ptr->pos.x
     sub r2, r2, #1
-    strh r2, [r0, #2]                   @ gObjectEvents[i].currentCoords.y = gSaveBlock1Ptr->pos.y - 1
+    @strh r2, [r0, #2]                   @ gObjectEvents[i].currentCoords.y = gSaveBlock1Ptr->pos.y - 1
 
     @@ ObjectEventTemplate @@
     sub r0, r0, #0x10                   @ r0 = gObjectEvents[i]
@@ -180,8 +180,8 @@ ModifyObjEvent:
     bx r3                               @ j = GetBaseTemplateForObjectEvent(gObjectEvents[i])
     pop {r1-r2}
 
-    strh r1, [r0, #0x04]                @ gSaveBlock1Ptr->objectEventTemplates[j].x = gSaveBlock1Ptr->pos.x
-    strh r2, [r0, #0x06]                @ gSaveBlock1Ptr->objectEventTemplates[j].y = gSaveBlock1Ptr->pos.y - 1
+    @strh r1, [r0, #0x04]                @ gSaveBlock1Ptr->objectEventTemplates[j].x = gSaveBlock1Ptr->pos.x
+    @strh r2, [r0, #0x06]                @ gSaveBlock1Ptr->objectEventTemplates[j].y = gSaveBlock1Ptr->pos.y - 1
 
     mov r1, #0x02
     strh r1, [r0, #0x0C]                @ gSaveBlock1Ptr->objectEventTemplates[j].trainerType = TRAINER_TYPE_SEE_ALL_DIRECTIONS

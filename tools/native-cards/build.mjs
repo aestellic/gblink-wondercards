@@ -2193,6 +2193,63 @@ const CARDS = [
       },
     },
   },
+  {
+    id: 'id-randomizer',
+    source: 'randomizeIDs.s',
+    card: {
+      flagId: 1031, idNumber: 31, iconSpecies: 63, bgType: 6,
+      title: 'TID/SID RANDOMIZER',
+      subtitle: 'shimy? :3',
+      body: ['technology is incredible!', 'hi beans!', ...VISIT],
+      footer: FOOTER,
+    },
+    script: {
+      body: [
+        ...vmessage('ask_text'), ...waitmessage(), ...yesnobox(),
+        ...compareVarToValue(VAR_RESULT, 0), ...vgotoIf(EQ, 'declined'),
+        ...native('randomize'),
+        ...say('done_text'),
+        { define: 'declined' },
+        ...say('declined_text'),
+      ],
+      texts: {
+        ask_text: 'Shall I randomize your\nTID and SID?',
+        done_text: 'Done! Good luck on your\n\'the castle chaleng.\'',
+        declined_text: 'Perhaps another day.'
+      },
+    },
+  },
+  {
+    id: 'no-recap',
+    source: 'norecap.s',
+    symbols: { STATE: HOOK_STATE },
+    card: {
+      flagId: 1066, idNumber: 66, iconSpecies: 137, bgType: 3,
+      title: 'NO RECAP',
+      subtitle: 'awawa',
+      body: ['technology is incredible!', 'this is a test.', ...VISIT],
+      footer: FOOTER,
+    },
+    script: {
+      body: [
+        ...compareAddrToValue(HOOK_STATE, 1), ...vgotoIf(EQ, 'active'),
+        ...vmessage('ask_text'), ...waitmessage(), ...yesnobox(),
+        ...compareVarToValue(VAR_RESULT, 0), ...vgotoIf(EQ, 'declined'),
+        ...native('install'),
+        ...say('on_text'),
+        { define: 'active' },
+        ...say('already_on_text'),
+        { define: 'declined' },
+        ...say('declined_text'),
+      ],
+      texts: {
+        ask_text: 'Shall I remove\nthe recap?',
+        on_text: 'Done! Try to save\nand reset!',
+        already_on_text: 'Try to save\nand reset!',
+        declined_text: 'Come back any time!',
+      },
+    },
+  },
 ];
 
 // struct WonderCard: flag, icon, number, background, then from byte 10 the

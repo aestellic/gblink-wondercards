@@ -183,6 +183,7 @@ const SYMBOLS = {
   SAVE_DIALOG_NOW_SAVING_TEXT: { emerald: ['SaveSavingMessageCallback', 0, 'fn'], frlg: ['SaveDialogCB_PrintSavingDontTurnOffPower', 0, 'fn'] },
   GET_OBJEVENT_BY_ID: ['GetObjectEventIdByLocalId', 0, 'fn'],
   GET_OBJEVENT_BASE_TEMPLATE: ['GetBaseTemplateForObjectEvent', 0, 'fn'],
+  SEEDRNG: { emerald: ['SeedRng2', 0, 'fn'] },
   // event scripts
   EXAMPLE_SCRIPT: { frlg: ['BirthIsland_Exterior_EventScript_Deoxys', 0], emerald: ['FarawayIsland_Interior_EventScript_Mew', 0] },
   // the multichoice box (menu.inc)

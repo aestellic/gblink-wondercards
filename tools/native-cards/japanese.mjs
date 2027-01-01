@@ -511,7 +511,7 @@ export const JAPANESE = {
   'I will take the COIN CASE back.\nYour COINS stay with you.': 'コインケースは　かえしてもらうね\nコインは　そのまま　どうぞ',
   'Your BAG is full.': 'バッグが　いっぱいです',
 
-    // ---- Persistent ACE
+  // ---- Persistent ACE
   'PERSISTENT ACE': 'TEMP',
   'woag': 'TEMP',
   'technology is incredible!\nthis is a test.\nVisit the deliveryman on 2F\nof a POKéMON CENTER.': 'TEMP\n\n\n',
@@ -519,6 +519,22 @@ export const JAPANESE = {
   'Done! Try to save\nand reset!': 'TEMP',
   'Persistent ACE is.\non. Keep it on?': 'TEMP',
   'Done! No more\npersistent ACE.': 'TEMP',
+  'Come back any time!': 'TEMP',
+
+  // ---- Randomize IDs
+  'TID/SID RANDOMIZER': 'TEMP',
+  'shimy? :3': 'TEMP',
+  'technology is incredible!\nhi beans!\nVisit the deliveryman on 2F\nof a POKéMON CENTER.': 'TEMP\n\n\n',
+  'Shall I randomize your\nTID and SID?': 'TEMP',
+  'Done! Good luck on your\n\'the castle chaleng.\'': 'TEMP',
+
+  // ---- Quest Log Remover
+  'NO RECAP': 'TEMP',
+  'awawa': 'TEMP',
+  'technology is incredible!\nthis is a test.\nVisit the deliveryman on 2F\nof a POKéMON CENTER.': 'TEMP\n\n\n',
+  'Shall I remove\nthe recap?': 'TEMP',
+  'Done! Try to save\nand reset!': 'TEMP',
+  'Try to save\nand reset!': 'TEMP',
   'Come back any time!': 'TEMP',
 };
 
